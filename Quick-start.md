@@ -9,8 +9,8 @@ In order to develop using WebMVC framework you need:
 To install the framework just download it from Github and create a project based on this directories
 
 # Getting started
-Suppose you want to create a simple example that displays 'hello world!' in your browser, how can you do it?
-First of all you have to understand the concept of Controller. A controller is a class provided by the framework which goal is to manage the application logic and control the flow of the operations.
+Suppose you want to create a simple example that displays 'Hello World!' in your browser, how can you do it?
+First of all you have to understand the concept of Controller. Controller is a class provided by the framework which goal is to manage the application logic and control the flow of the operations.
 Let's create a class in the controllers directory and let's extend it to create a custom controller called Hello World.
 
 ```php
