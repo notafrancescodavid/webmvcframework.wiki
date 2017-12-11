@@ -19,7 +19,7 @@ use framework\Controller;
 class HelloWorld extends Controller
 {
     /**
-    * autorun is invoked automatically when the controller is called. 
+    * autorun is invoked automatically when the controller is called 
     * It overrides the framework\Controller autorun method
     */
     protected function autorun($parameters = null)
