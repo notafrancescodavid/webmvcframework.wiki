@@ -1,10 +1,10 @@
-# What is Web MVC Framework?
-Web MVC is a powerful PHP microframework for web application developers and designers. The main objectives of the framework are:
-* Simplify your code and provide the interfaces that are generally necessary to develop a WEB application
-* Organize an application in subsystems using the Model View Controller (MVC) architecture to help you manage big projects with low effort
-* Simplify the collaboration process among people having different knowledge (e.g. GUI designers, PHP system designers, Database designers).
-* Use standards in order to reduce the dependability of your project with the framework, e.g. you do not insert non-standard code in HTML files.
+# What is WebMVC Framework?
+WebMVC is a powerful PHP framework for web application developers and designers. The main goals of the framework are:
+* Simplify your code and provide facilities that are generally necessary to develop a WEB application;
+* Organize an application in subsystems using the Model View Controller (MVC) architecture to cope with the complexity of big projects;
+* Improve the collaboration process among people having different skills (e.g. GUI, PHP and Database designers and developers );
+* Use standard web technologies without introducing new ad hoc syntax.
 
-Follow this wiki to learn and to start using all the facilities and functionalities that the framework offers for you!
+Follow this wiki to learn and to start using the functionalities that the framework offers to you!
 
 Ready? [Let's start!]()
