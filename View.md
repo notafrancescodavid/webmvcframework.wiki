@@ -20,7 +20,8 @@ class HelloWorldView extends View
     public function __construct($tplName = null)
     {
         if (empty($tplName)){
-           // if no template has been passed as a parameter instantiate a template (HTML file)
+           // if no template has been passed as a parameter instantiate 
+           // a template (HTML file)
            // which name is hello_world.html.tpl
            $tplName = "/hello_world";
         }
@@ -45,7 +46,8 @@ use views\HelloWorldView;
 class HelloWorld extends Controller
 {  
     public function __construct() {
-        // set the view variable to an instance of the HelloWorldView class
+        // set the view variable to an instance of 
+        // the HelloWorldView class
         $this->view = new HelloWorldView();
         $this->model = null;
         parent::__construct($this->view,$this->model);
@@ -87,11 +89,13 @@ class HelloWorldView extends View
     public function __construct($tplName = null)
     {
         if (empty($tplName)){
-           // if no template has been passed as a parameter instantiate a template (HTML file)
+           // if no template has been passed as a parameter 
+           // instantiate a template (HTML file)
            // which name is hello_world.html.tpl
            $tplName = "/hello_world";
         }
-        // call the constructor of the View class of the framework passing the template name to it
+        // call the constructor of the View class of the framework passing 
+        // the template name to it
         parent::__construct($tplName);
     }
 
