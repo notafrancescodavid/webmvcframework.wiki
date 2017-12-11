@@ -25,7 +25,8 @@ class HelloWorldView extends View
            // which name is hello_world.html.tpl
            $tplName = "/hello_world";
         }
-        // call the constructor of the View class of the framework passing the template name to it
+        // call the constructor of the View class of the framework by
+        // passing the template name to it
         parent::__construct($tplName);
     }
     
