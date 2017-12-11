@@ -69,7 +69,7 @@ localhost/hello_world
 ```
 
 # WebMVC View Most used facilities
-Until now it seems we are just adding complexity to something that is simple. However, consider the common situation where you have to manage data dynamically in your application and how to show it in the view. How can we face this challenge in the most elegant way? In the next paragraphs we'll show to solve these problems.
+Until now it seems we are just adding complexity to something that is simple. However, consider the common situation where you have to manage data dynamically in your application and how to show it in the view. How can we face this challenge in the most elegant way? In the next paragraphs we'll show the solution to this problem.
 
 ## The setVar method and the concept of placeholders
 Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder and we want to substitute it with a string representing a name. Let's change the code of the HelloWorldView and let's use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
