@@ -13,12 +13,13 @@ Suppose you want to create a simple example that displays 'Hello World!' in your
 First of all you have to understand the concept of controller. A controller has the responsibility to handle the logic and the control flow of a software application. Within WebMVC, recurring operations are managed by the class Controller; to create a custom controller HelloWorld you only need to extend this class.  
 
 ```php
+<?php
 use framework\Controller;
 
 class HelloWorld extends Controller
 {
     /**
-    * A method invoked automatically when the controller is called, Overrides the framework\Controller autorun method
+    * autorun is invoked automatically when the controller is called. It overrides the framework\Controller autorun method
     */
     protected function autorun($parameters = null)
     {
