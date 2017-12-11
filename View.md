@@ -1,4 +1,4 @@
-A view has the responsibility to show and organize data in graphical structures. This concept is represented in WebMVC with the _View_ class. The same concept of the controller has applied here: to create a custom View you have to:
+A view has the responsibility to show and organize data in graphical structures. This concept is represented in WebMVC with the _View_ class. To create a custom View you have to:
 * extend the class of the framework (framework\View)
 * Create an HTML file in the directory _templates_ and associate it to the View, the file must end with .tpl extension in order to be accepted by WebMVC.
 
