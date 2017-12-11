@@ -70,7 +70,7 @@ class HelloWorld extends Controller
     * custom method to be called from the url
     */
     public function concatenateStrings($hello,$worldOne){
-       echo $hello . $worldOne;
+       echo $hello . " " . $worldOne;
     }
 }
 ```
