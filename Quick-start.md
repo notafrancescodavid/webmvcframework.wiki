@@ -52,7 +52,7 @@ Therefore the framework interprets the hello_world string inserted into the url 
 
 # Calling a method with the URL
 Let's consider the previous example, the _HelloWorld_ controller is called and the _autorun_ method is executed.
-What if you want to call another method of the HelloWorld controller and you don't want to execute _autorun_?
+What if you want to call another method of the _HelloWorld_ controller and you don't want to execute _autorun_?
 To call another method we just use the same simple concept of URL translation; consider this code:
 
 ```php
@@ -88,7 +88,7 @@ The URL parts have this meaning:
 * world1 -> second parameter
 
 There are no constraints in the typology of the parameters, however, it is important that you respect the order in which they are used.
-The output of the call of the _concatenateString_ method is in this case: "hello world1"
+The output of the call of the _concatenateString_ method, in this case, is: "hello world1"
 
 Feel free to write your own methods to implement the application logic, and pay attention that the methods must be declared as **public**.
 
