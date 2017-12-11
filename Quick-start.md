@@ -92,4 +92,4 @@ The output of the call of the _concatenateString_ method is in this case: "hello
 
 Feel free to write your own methods to implement the application logic, and pay attention that the methods must be declared as **public**.
 
-What about the Model and View? let's first focus our attention on the View and the way we can link it to the controller. [Start to learn how to manage the View]()
+What about the Model and View? let's first focus our attention on the View and the way we can link it to the controller. [Learn how to use the View]().
