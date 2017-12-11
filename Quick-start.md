@@ -10,7 +10,7 @@ To install the framework just download it from Github and create a project based
 
 # Getting started
 Suppose you want to create a simple example that displays 'Hello World!' in your browser, how can you do it?
-First of all you have to understand the concept of controller. A controller has the responsibility to handle the logic and the control flow of a software application. Within WebMVC, recurring operations are managed by the class Controller; to create a custom controller HelloWorld you only need to extend this class.  
+First of all you have to understand the concept of controller. A controller has the responsibility to handle the logic and the control flow of a software application. Within WebMVC, recurring operations are managed by the class _Controller_; to create a custom controller _HelloWorld_ you only need to extend this class.  
 
 ```php
 <?php
@@ -30,10 +30,10 @@ class HelloWorld extends Controller
 ```
 
 As you can see from the code to create a controller we need to:
-* Use the class framework\Controller
-* Extend the HelloWorld controller with the class framework\Controller
+* Use the class _framework\Controller_
+* Extend the _HelloWorld_ controller with the class _framework\Controller_
 
-In this class we have created a protected method called autorun. This method is invoked when a controller is called.
+In this class we have created a protected method called _autorun_. This method is invoked when a controller is called.
 At this point the only thing we have to understand is how can we call a controller and execute the code inside the autorun method to see in the browser the 'Hello World!' string.
 In order to do so go into the url bar of a browser and write: 
 ```
@@ -46,7 +46,50 @@ localhost/hello_world
 Can you see the Hello World string on your browser? if yes then you have called your first controller. Congratulations!
 
 But how exactly it is translated the url into a controller call?
-The url you write calls the autorun method of a custom controller class in the controllers directory.
+The url you write calls the _autorun_ method of a custom controller class in the controllers directory.
 The syntax changes from lower case and underscores to camel case.
-Therefore the framework interprets the hello_world string inserted into the url and transforms it in HelloWorld, after the transformation the HelloWorld autorun method is called.
+Therefore the framework interprets the hello_world string inserted into the url and transforms it in _HelloWorld_, after the transformation the HelloWorld autorun method is called.
 
+# Calling a method with the URL
+Let's consider the previous example, the _HelloWorld_ controller is called and the _autorun_ method is executed.
+What if you want to call another method of the HelloWorld controller and you don't want to execute _autorun_?
+To call another method we just use the same simple concept of URL translation; consider this code:
+
+```php
+<?php
+use framework\Controller;
+
+class HelloWorld extends Controller
+{
+    protected function autorun($parameters = null)
+    {
+        echo "Hello World!";
+    }
+
+    /**
+    * custom method to be called from the url
+    */
+    public function concatenateStrings($hello,$worldOne){
+       echo $hello . $worldOne;
+    }
+}
+```
+
+We have a new method called _concatenateStrings_ that is public and accepts two parameters. Let's call it from the URL with two custom parameters:
+
+```
+localhost/hello_world/concatenate_strings/hello/world1
+```
+
+The URL parts have this meaning:
+* hello_world -> HelloWorld controller
+* concatenate_string -> concatenateString method
+* hello -> first parameter
+* world1 -> second parameter
+
+There are no constraints in the typology of the parameters, however, it is important that you respect the order in which they are used.
+The output of the call of the _concatenateString_ method is in this case: "hello world1"
+
+Feel free to write your own methods to implement the application logic, and pay attention that the methods must be declared as **public**.
+
+What about the Model and View? let's first focus our attention on the View and the way we can link it to the controller. [Start to learn how to manage the View]()
