@@ -26,7 +26,7 @@ class HelloWorldView extends View
         if (empty($tplName)){
            // if no template has been passed as a parameter instantiate 
            // a template (HTML file)
-           // which name is hello_world.html.tpl
+           // whose corresponding file name is hello_world.html.tpl
            $tplName = "/hello_world";
         }
         // call the constructor of the View class of the framework by
