@@ -85,7 +85,7 @@ localhost/hello_world
 The previous example shows in the browser the static data appearing in the hello_world.html.tpl file. Consider now the common situation where you have to manage data dynamically in your application and how to show it in the view. In the next paragraphs we propose a solution to this problem.
 
 ## The setVar method and the concept of placeholders
-Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder and we want to substitute it with a string representing a name. We can change the code of the HelloWorldView and use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
+Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder that we want to substitute with a string representing a name. We can change the code of the HelloWorldView and use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
 
 
 ```php
@@ -117,11 +117,11 @@ class HelloWorldView extends View
 
 ```
 
-In the code above we have added a method setPersonName($name) that can be used to replace that placeholder in the HTML file that will be then shown in the browser.
+In the code above we have added a method setPersonName($name) that can be used to replace the placeholder {PersonName} with the value contained in $name in the HTML file that will be then shown in the browser.
 Bear in mind that:
-* If multiple placeholders {PersonName} are in a single HTML file then they'll all be replaced in one single setVar code.
-* You must call a setVar method after the view has been initialized in the controller
-* You must not call two times the same setVar, because if no placeholder will be found then an exception will be thrown
+* If multiple placeholders {PersonName} are in a single HTML file then they will be all replaced in one single setVar code.
+* You must call a setVar method after the view has been initialized in the controller.
+* You must not call two times the same setVar, because if no placeholder will be found then an exception will be thrown.
 
 Let's rewrite our HelloWorld controller class in order to display a personName and let's call it from the URL bar:
 
@@ -165,13 +165,13 @@ e.g.
 ```
 localhost/hello_world/say_hello/Mark
 ```
-Output of the example 'Hello Mark'.
+Output of the example:
+'Hello Mark'.
 
 ## Blocks
-What if you want to show a list of people, because you have an array of people names?
-With the framework you use the concept of blocks. A Block is nothing more than a piece of html code that has to be repeated more times.
+We can extend the idea of substitution of a placeholder with a single name to the case where we have to render in output a list of names. With the framework you can use the concept of blocks. A Block is nothing more than a piece of html code that has to be repeated many times.
 How can you create a block?
-Let's consider the hello_world.html.tpl file and let's change just few lines to have a unordered list with one single generalized list item.
+Consider the hello_world.html.tpl file again and change just few lines to have an unordered list with one single generalized list item.
 
 ```html
 <html>
