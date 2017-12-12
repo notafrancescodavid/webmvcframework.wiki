@@ -14,6 +14,9 @@ First of all you have to understand the concept of controller. A controller has 
 
 ```php
 <?php
+
+namespace controllers;
+
 use framework\Controller;
 
 class HelloWorld extends Controller
@@ -57,6 +60,9 @@ To call another method we just use the same simple concept of URL translation; c
 
 ```php
 <?php
+
+namespace controllers;
+
 use framework\Controller;
 
 class HelloWorld extends Controller
