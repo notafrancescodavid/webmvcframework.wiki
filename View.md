@@ -82,7 +82,7 @@ localhost/hello_world
 ```
 
 # WebMVC View Most used facilities
-The previous example shows in the browser the static data appearing in the hello_world.html.tpl file. Consider now the common situation where you have to manage data dynamically in your application and how to show it in the view. In the next paragraphs we'll show the solution to this problem.
+The previous example shows in the browser the static data appearing in the hello_world.html.tpl file. Consider now the common situation where you have to manage data dynamically in your application and how to show it in the view. In the next paragraphs we propose a solution to this problem.
 
 ## The setVar method and the concept of placeholders
 Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder and we want to substitute it with a string representing a name. We can change the code of the HelloWorldView and use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
@@ -103,13 +103,8 @@ class HelloWorldView extends View
     public function __construct($tplName = null)
     {
         if (empty($tplName)){
-           // if no template has been passed as a parameter 
-           // instantiate a template (HTML file)
-           // whose corresponding file name is hello_world.html.tpl
            $tplName = "/hello_world";
         }
-        // call the constructor of the View class of the framework passing 
-        // the template name to it
         parent::__construct($tplName);
     }
 
