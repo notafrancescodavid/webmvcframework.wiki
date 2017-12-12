@@ -6,7 +6,10 @@ In order to develop using WebMVC framework you need:
 * Programming language: PHP (from 5.3 to the latest version)
 
 # Installation
-To install the framework just download it from Github and create a project based on this directories
+To install the framework:
+1. download it from Github
+2. create a project in the root folder of your web server
+3. import all the directories downloaded fron Github into the project folder
 
 # Getting started
 Suppose you want to create a simple example that displays 'Hello World!' in your browser, how can you do it?
