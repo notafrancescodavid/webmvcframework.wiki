@@ -1,5 +1,5 @@
 # Understand and use the View
-A view has the responsibility to organize and show data in graphical structures. This responsibility is managed in WebMVC by means of the _View_ class that defines a set of common methods for your web applications. To create a custom View you have to:
+A view has the responsibility to organize and show data in graphical structures. This responsibility is managed in WebMVC by means of the _View_ class that provides a set of common methods for your web applications. To create a custom View you have to:
 * Create a php file containing the custom view class in the views directory and extend the class with the framework\View class.
 * Create an HTML file in the directory _templates_ and associate it to the View; the file must end with .tpl extension in order to be accepted by WebMVC.
 
@@ -111,7 +111,7 @@ class HelloWorldView extends View
         if (empty($tplName)){
            // if no template has been passed as a parameter 
            // instantiate a template (HTML file)
-           // which name is hello_world.html.tpl
+           // whose corresponding file name is hello_world.html.tpl
            $tplName = "/hello_world";
         }
         // call the constructor of the View class of the framework passing 
