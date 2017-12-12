@@ -64,8 +64,7 @@ hello_world -> HelloWorld
 Therefore, the framework interprets the hello_world string inserted into the url and transforms it in _HelloWorld_, after the transformation the HelloWorld autorun method is called.
 
 # Calling a method with the URL
-Let's consider the previous example, the _HelloWorld_ controller is called and the _autorun_ method is executed.
-What if you want to call another method of the _HelloWorld_ controller and you don't want to execute _autorun_?
+Let's consider the previous example; the _HelloWorld_ controller is called and the _autorun_ method is executed by default.
 To call another method we just use the same simple concept of URL translation; consider this code:
 
 ```php
@@ -103,7 +102,7 @@ The URL parts have this meaning:
 * hello -> first parameter
 * world1 -> second parameter
 
-There are no constraints in the typology of the parameters, however, it is important that you respect the order in which they are used.
+There are no constraints in the type of the parameters; however, it is important that the order of parameters that appear in the URL match the order of the parameters in the defined method.
 The output of the call of the _concatenateString_ method, in this case, is: "hello world1"
 
 Feel free to write your own methods to implement the application logic, and pay attention that the methods must be declared as **public**.
