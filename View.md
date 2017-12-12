@@ -179,4 +179,97 @@ localhost/hello_world/say_hello/Mark
 Output of the example 'Hello Mark'.
 
 ## Blocks
+What if you want to show a list of people, because you have an array of people names?
+With the framework you use the concept of blocks. A Block is nothing more than a piece of html code that has to be repeated more times.
+How can you create a block?
+Let's consider the hello_world.html.tpl file and let's change just few lines to have a unordered list with one single generalized list item.
 
+```html
+<html>
+    <head>
+        <title>Hello</title>
+    </head>
+    <body>
+        <ul>
+            <!-- BEGIN PeopleListNames -->
+            <li>Hello {PersonName}</li>
+            <!-- END PeopleListNames -->
+        </ul>
+    </body>
+</html>
+```
+Remember we want to create a html file with more <li> tags were each <li> contains a string Hello followed by a name of a person.
+In the example above two HTML comments has been added in the HTML file, and they together wrap the recurrent aspect of the html file. This comments represent the BEGIN and the END of a block which name is "PeopleListNames". This means that WebMVC will be able to recognize the block. Now we can create a code in the HelloWorldView and HelloWorld controller in order to show an array of people in the unordered list.
+
+```php
+<?php
+
+namespace views;
+
+use framework\View;
+
+class HelloWorldView extends View
+{
+
+    public function __construct($tplName = null)
+    {
+        if (empty($tplName)){
+           $tplName = "/hello_world";
+        }
+        parent::__construct($tplName);
+    }
+
+    public function setPeopleBlock($arrayOfPeople){
+        $this->openBlock("PeopleListNames");
+        $length = count($arrayOfPeople);
+        for($i = 0; $i < $length; $i++){
+           $this->setVar("PersonName",$arrayOfPeople[$i]);
+           $this->parseCurrentBlock();
+        }
+        $this->setBlock();
+    }
+    
+}
+```
+We have created a metod in the view that uses the block and repeats it for all the people in the array received as a parameter, specifically we have:
+* Considered the block with the openBlock method inherited from framework\View
+* Set the person name in the placeholder with the setVar method
+* For each repetition of the block we have parsed it
+* Finally we have "closed" the block and therefore told to WebMVC to do not consider it anymore with the setBlock method
+
+Now the only thing we need to do is to change the HelloWorld controller in order to execute the example.
+
+```php
+<?php
+
+namespace controllers;
+
+use framework\Controller;
+use views\HelloWorldView;
+
+class HelloWorld extends Controller
+{  
+    public function __construct() {
+        // set the view variable to an instance of the HelloWorldView class
+        $this->view = new HelloWorldView();
+        $this->model = null;
+        parent::__construct($this->view,$this->model);
+    }
+
+    public function showPeople(){
+        $peopleArray = array("Mark","Jack","Natalie","Giulia");
+        $this->view->setPeopleBlock($peopleArray);
+    }
+}
+```
+
+Now you can run the controller's method to say hello to a list of people!
+e.g. 
+```
+localhost/hello_world/show_people
+```
+Output of the example:
+* Hello Mark
+* Hello Jack
+* Hello Natalie
+* Hello Giulia
