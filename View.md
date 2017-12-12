@@ -67,6 +67,19 @@ class HelloWorld extends Controller
 ```
 In the controller we have instantiated the HelloWorldView and we have added the use views\HelloWorldView row. The variables $this->view and $this->model are both inherited from the framework\Controller class.
 
+By the way this is the possible content of the hello_world.html.tpl file.
+
+```html
+<html>
+    <head>
+        <title>Hello World</title>
+    </head>
+    <body>
+        <p>Hello World!</p>
+    </body>
+</html>
+```
+
 So what do we expect from the execution of this code and how we execute it?
 * We expect to output the HTML file to the browser and therefore to see what's inside hello_world.html.tpl file.
 * We execute it by running the controller 
@@ -144,6 +157,18 @@ class HelloWorld extends Controller
         $this->view->setPersonName($name);
     }
 }
+```
+Here it is the code of the hello_world.html.tpl file modified.
+
+```html
+<html>
+    <head>
+        <title>Hello</title>
+    </head>
+    <body>
+        <p>Hello {PersonName}</p>
+    </body>
+</html>
 ```
 
 Now you can run the controller's method with a parameter to say hello to a person!
