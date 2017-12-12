@@ -54,8 +54,11 @@ Can you see the Hello World string on your browser? if yes then you have called 
 
 But how exactly it is translated the url into a controller call?
 The url you write calls the _autorun_ method of a custom controller class in the controllers directory.
-The syntax changes from lower case and underscores to camel case.
-Therefore the framework interprets the hello_world string inserted into the url and transforms it in _HelloWorld_, after the transformation the HelloWorld autorun method is called.
+The syntax changes from lower case and underscores to camel case:
+
+hello_world -> HelloWorld
+
+Therefore, the framework interprets the hello_world string inserted into the url and transforms it in _HelloWorld_, after the transformation the HelloWorld autorun method is called.
 
 # Calling a method with the URL
 Let's consider the previous example, the _HelloWorld_ controller is called and the _autorun_ method is executed.
