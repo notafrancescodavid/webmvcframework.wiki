@@ -1,9 +1,12 @@
 # Understand and use the View
 A view has the responsibility to show and organize data in graphical structures. This concept is represented in WebMVC with the _View_ class. To create a custom View you have to:
 * extend the class of the framework (framework\View)
+* Create a file called HelloWorldView.pho in the views directory
 * Create an HTML file in the directory _templates_ and associate it to the View, the file must end with .tpl extension in order to be accepted by WebMVC.
 
-First of all let's analyze a first simple example that shows you how to create and integrate the view with the controller. In the example below we create a View called HelloWorldView that uses an HTML file.
+![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/helloWorldView.PNG)
+
+First of all let's analyze a simple example that shows you how to create and integrate the view with the controller. In the example below we create a View called HelloWorldView that uses an HTML file.
 
 ```php
 <?php
