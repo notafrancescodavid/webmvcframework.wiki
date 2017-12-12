@@ -3,7 +3,7 @@ A view has the responsibility to organize and show data in graphical structures.
 * Create a php file containing the custom view class in the views directory and extend the class with the framework\View class.
 * Create an HTML file in the directory _templates_ and associate it to the View; the file must end with .tpl extension in order to be accepted by WebMVC.
 
-First of all let's analyze a simple example that shows you how to create and integrate the view with the controller. In the example below we create a View called HelloWorldView that uses an HTML file.
+First of all let's analyze a simple example that shows you how to create and integrate the view with the controller. In the example below we create a View called HelloWorldView that uses the HTML file hello_world.
 
 ![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/helloWorldView.PNG)
 
@@ -37,7 +37,7 @@ class HelloWorldView extends View
 
 ```
 As you can see from the code above we have extended the class framework\View and we have called a constructor having a parameter representing the name of the file to be manipulated by the view.
-To integrate the HelloWorldView with the controller let's consider and change the controller code shown on the [previous page](https://github.com/notafrancescodavid/webmvcframework/wiki/Quick-start).
+To integrate the HelloWorldView with the controller we need to change the controller code shown on the [previous page](https://github.com/notafrancescodavid/webmvcframework/wiki/Quick-start):
 
 ```php
 <?php
@@ -57,15 +57,11 @@ class HelloWorld extends Controller
         $this->model = null;
         parent::__construct($this->view,$this->model);
     }
-
-    protected function autorun($parameters = null) {
-        //empty method for the moment, we 'll fill it later with some code
-    }
 }
 ```
 In the controller we have added the use views\HelloWorldView row also instantiating the HelloWorldView class within the constructor. Both the variables $this->view and $this->model are inherited from the framework\Controller class.
 
-The following is a simple content of the hello_world.html.tpl file.
+The following code shows the simple content of the hello_world.html.tpl file:
 
 ```html
 <html>
@@ -79,17 +75,17 @@ The following is a simple content of the hello_world.html.tpl file.
 ```
 
 So what do we expect from the execution of this code and how we execute it?
-* We expect to output the HTML file to the browser and therefore to see what's inside hello_world.html.tpl file.
+* We expect to output the HTML file to the browser and therefore to see what's inside the hello_world.html.tpl file.
 * We execute it by running the controller 
 ```
 localhost/hello_world
 ```
 
 # WebMVC View Most used facilities
-Until now it seems we are just adding complexity to something that is simple. However, consider the common situation where you have to manage data dynamically in your application and how to show it in the view. How can we face this challenge in the most elegant way? In the next paragraphs we'll show the solution to this problem.
+The previous example shows in the browser the static data appearing in the hello_world.html.tpl file. Consider now the common situation where you have to manage data dynamically in your application and how to show it in the view. In the next paragraphs we'll show the solution to this problem.
 
 ## The setVar method and the concept of placeholders
-Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder and we want to substitute it with a string representing a name. Let's change the code of the HelloWorldView and let's use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
+Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder and we want to substitute it with a string representing a name. We can change the code of the HelloWorldView and use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
 
 
 ```php
