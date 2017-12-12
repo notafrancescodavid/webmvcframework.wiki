@@ -8,6 +8,8 @@ First of all let's analyze a first simple example that shows you how to create a
 ```php
 <?php
 
+namespace views;
+
 use framework\View;
 
 class HelloWorldView extends View
@@ -38,6 +40,8 @@ To integrate the HelloWorldView with the controller let's consider and change th
 
 ```php
 <?php
+
+namespace views;
 
 namespace controllers;
 
@@ -148,5 +152,4 @@ localhost/hello_world/say_hello/Mark
 Output of the example 'Hello Mark'.
 
 ## Blocks
-
 
