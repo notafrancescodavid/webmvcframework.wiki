@@ -196,7 +196,7 @@ Let's consider the hello_world.html.tpl file and let's change just few lines to 
     </body>
 </html>
 ```
-Remember we want to create a html file with more <li> tags were each <li> contains a string Hello followed by a name of a person.
+Remember we want to create a html file with more list-item tags were each list-item contains a string Hello followed by a name of a person.
 In the example above two HTML comments has been added in the HTML file, and they together wrap the recurrent aspect of the html file. This comments represent the BEGIN and the END of a block which name is "PeopleListNames". This means that WebMVC will be able to recognize the block. Now we can create a code in the HelloWorldView and HelloWorld controller in order to show an array of people in the unordered list.
 
 ```php
