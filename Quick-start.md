@@ -10,7 +10,11 @@ To install the framework just download it from Github and create a project based
 
 # Getting started
 Suppose you want to create a simple example that displays 'Hello World!' in your browser, how can you do it?
-First of all you have to understand the concept of controller. A controller has the responsibility to handle the logic and the control flow of a software application. Within WebMVC, recurring operations are managed by the class _Controller_; to create a custom controller _HelloWorld_ you only need to extend this class.  
+First of all you have to understand the concept of controller. A controller has the responsibility to handle the logic and the control flow of a software application. Within WebMVC, recurring operations are managed by the class _Controller_; to create a custom controller _HelloWorld_ create a HelloWorld.php file in the controllers directory.
+
+![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/helloWorlController.PNG)
+
+Then write a class called HelloWorld and extend it with the framework\Controller class.  
 
 ```php
 <?php
@@ -97,5 +101,6 @@ There are no constraints in the typology of the parameters, however, it is impor
 The output of the call of the _concatenateString_ method, in this case, is: "hello world1"
 
 Feel free to write your own methods to implement the application logic, and pay attention that the methods must be declared as **public**.
+Furthermore bear in mind that the URL translation mechanism is possible thanks to the .htaccess file, do not delete it!
 
 What about the Model and View? let's first focus our attention on the View and the way we can link it to the controller. [Learn how to use the View](https://github.com/notafrancescodavid/webmvcframework/wiki/View).
