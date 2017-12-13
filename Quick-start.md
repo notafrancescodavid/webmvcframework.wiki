@@ -31,7 +31,7 @@ class HelloWorld extends Controller
     /**
     * autorun is invoked automatically when the controller is called. 
     * It overrides the framework\Controller autorun method so that 
-    * the expected behavior of the custom controller is executed
+    * the expected behavior of the custom controller is executed.
     */
     protected function autorun($parameters = null)
     {
@@ -64,7 +64,7 @@ hello_world -> HelloWorld
 Then, after this transformation, the HelloWorld autorun method is called.
 
 # Calling a method with the URL
-Let's consider the previous example; the _HelloWorld_ controller is called and the _autorun_ method is executed by default.
+In the previous example, the _HelloWorld_ controller is called and the _autorun_ method is executed by default.
 To call another method we just use the same simple concept of URL translation; consider this code:
 
 ```php
