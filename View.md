@@ -29,7 +29,7 @@ class HelloWorldView extends View
            // whose corresponding file name is hello_world.html.tpl
            $tplName = "/hello_world";
         }
-        // call the constructor of the View class of the framework by passing the template name
+        // call the constructor of the framework View class passing the template name
         parent::__construct($tplName);
     }
     
@@ -41,8 +41,6 @@ To integrate the HelloWorldView with the controller we need to change the contro
 
 ```php
 <?php
-
-namespace views;
 
 namespace controllers;
 
@@ -85,7 +83,7 @@ localhost/hello_world
 The previous example shows in the browser the static data appearing in the hello_world.html.tpl file. Consider now the common situation where you have to manage data dynamically in your application and how to show it in the view. In the next paragraphs we propose a solution to this problem.
 
 ## The setVar method and the concept of placeholders
-Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder that we want to substitute with a string representing a name. We can change the code of the HelloWorldView and use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
+Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder, located somewhere in the template, that we want to substitute with a string representing a name. We can change the code of the HelloWorldView and use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
 
 
 ```php
@@ -147,7 +145,7 @@ class HelloWorld extends Controller
     }
 }
 ```
-Here it is the code of the hello_world.html.tpl file modified.
+Here it is the code of the hello_world.html.tpl in which we wish to replace the placeholder {PersonName} with the name Mark.
 
 ```html
 <html>
