@@ -168,7 +168,7 @@ Output of the example:
 'Hello Mark'.
 
 ## Blocks
-We can extend the idea of substitution of a placeholder with a single name to the case where we have to render in output a list of names. With the framework you can use the concept of blocks. A Block is nothing more than a piece of html code that has to be repeated many times.
+We can extend the idea of substitution of a placeholder with a single name to the case where we have to render in output a list of names. With the framework you can use the concept of blocks. A block is nothing more than a piece of html code that has to be repeated many times.
 How can you create a block?
 Consider the hello_world.html.tpl file again and change just few lines to have an unordered list with one single generalized list item.
 
