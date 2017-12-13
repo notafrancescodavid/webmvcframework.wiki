@@ -5,7 +5,7 @@ A view has the responsibility to organize and show data in graphical structures.
 
 ![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/helloWorldView.PNG)
 
-Note that we use the same file name, that is HelloWorld, for both the controller file and the view file. The same convention will be applied to the model class in the following section. The unique identification of a name is possible using the concept of namespace as shown in the next example, and his convention allows avoiding the proliferation of names in complex projects. The example shows how to create a view called HelloWorld and how to integrate it with the controller; the view Helloworld uses the HTML file hello_world.
+Note that we use the same file name, that is HelloWorld, for both the controller file and the view file. The same convention will be applied to the model class in the following section. The unique identification of a name is possible using the concept of namespace as shown in the next example, and this convention allows avoiding the proliferation of names in complex projects. The example shows how to create a view called HelloWorld and how to integrate it with the controller; the view Helloworld uses the HTML file hello_world.
 
 ```php
 <?php
