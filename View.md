@@ -5,7 +5,7 @@ A view has the responsibility to organize and show data in graphical structures.
 
 ![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/helloWorldView.PNG)
 
-Note that we use the same file name, that is HelloWorld, for both the controller file and the view file. The same convention will be applied to the model class in the following section. The unique identification of a name is possible using the concept of namespace as shown in the next example. This convention allows avoiding the proliferation of names in complex projects. The example below shows how to create a view called HelloWorld and how to integrate it with the controller. The view Helloworld uses the HTML file hello_world.
+Note that we use the same file name, that is HelloWorld, for both the controller file and the view file. The same convention will be applied to the model class in the following section. The unique identification of a name is possible using the concept of namespace as shown in the next example, and his convention allows avoiding the proliferation of names in complex projects. The example shows how to create a view called HelloWorld and how to integrate it with the controller; the view Helloworld uses the HTML file hello_world.
 
 ```php
 <?php
@@ -14,7 +14,7 @@ namespace views;
 
 use framework\View;
 
-class HelloWorldView extends View
+class HelloWorld extends View
 {
     /**
     * Object constructor.
@@ -37,7 +37,7 @@ class HelloWorldView extends View
 
 ```
 As you can see from the code above we have extended the class framework\View and we have called a constructor having a parameter representing the name of the file to be manipulated by the view.
-To integrate the HelloWorldView with the controller we need to change the controller code shown on the [previous page](https://github.com/notafrancescodavid/webmvcframework/wiki/Quick-start):
+To integrate the HelloWorld view with the controller we need to change the controller code shown on the [previous page](https://github.com/notafrancescodavid/webmvcframework/wiki/Quick-start):
 
 ```php
 <?php
@@ -45,12 +45,13 @@ To integrate the HelloWorldView with the controller we need to change the contro
 namespace controllers;
 
 use framework\Controller;
-use views\HelloWorldView;
+use views\HelloWorld as HelloWorldView;
 
 class HelloWorld extends Controller
 {  
     public function __construct() {
-        // set the view variable to an instance of the HelloWorldView class
+        // set the view variable to an instance of the HelloWorldView 
+        // (that is the views\HelloWorld) class
         $this->view = new HelloWorldView();
         $this->model = null;
         parent::__construct($this->view,$this->model);
