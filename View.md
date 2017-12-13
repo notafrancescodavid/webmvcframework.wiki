@@ -84,7 +84,7 @@ localhost/hello_world
 The previous example shows in the browser the static data appearing in the hello_world.html.tpl file. Consider now the common situation where you have to manage data dynamically in your application and how to show it in the view. In the next paragraphs we propose a solution to this problem.
 
 ## The setVar method and the concept of placeholders
-Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder, located somewhere in the template, that we want to substitute with a string representing a name. We can change the code of the HelloWorldView and use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
+Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder, located somewhere in the template, that we want to substitute with a string representing a name. We can change the code of the HelloWorld view and use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
 
 
 ```php
@@ -92,7 +92,7 @@ Suppose we have the same hello_world.html.tpl file, but instead of showing a sta
 
 use framework\View;
 
-class HelloWorldView extends View
+class HelloWorld extends View
 {
     /**
     * Object constructor.
@@ -130,7 +130,7 @@ Let's rewrite our HelloWorld controller class in order to display a personName a
 namespace controllers;
 
 use framework\Controller;
-use views\HelloWorldView;
+use views\HelloWorld as HelloWorldView;
 
 class HelloWorld extends Controller
 {  
@@ -187,7 +187,7 @@ Consider the hello_world.html.tpl file again and change just few lines to have a
 </html>
 ```
 Remember we want to create a html file with more list-item tags were each list-item contains a string Hello followed by a name of a person.
-In the example above two HTML comments has been added in the HTML file, and they together wrap the recurrent aspect of the html file. This comments represent the BEGIN and the END of a block which name is "PeopleListNames". This means that WebMVC will be able to recognize the block. Now we can create a code in the HelloWorldView and HelloWorld controller in order to show an array of people in the unordered list.
+In the example above two HTML comments has been added in the HTML file, and they together wrap the recurrent aspect of the html file. This comments represent the BEGIN and the END of a block which name is "PeopleListNames". This means that WebMVC will be able to recognize the block. Now we can create a code in the HelloWorld view and HelloWorld controller in order to show an array of people in the unordered list.
 
 ```php
 <?php
@@ -196,7 +196,7 @@ namespace views;
 
 use framework\View;
 
-class HelloWorldView extends View
+class HelloWorld extends View
 {
 
     public function __construct($tplName = null)
@@ -219,7 +219,7 @@ class HelloWorldView extends View
     
 }
 ```
-We have created a metod in the view that uses the block and repeats it for all the people in the array received as a parameter, specifically we have:
+We have created a method in the view that uses the block and repeats it for all the people in the array received as a parameter, specifically we have:
 * Considered the block with the openBlock method inherited from framework\View
 * Set the person name in the placeholder with the setVar method
 * For each repetition of the block we have parsed it
@@ -233,7 +233,7 @@ Now the only thing we need to do is to change the HelloWorld controller in order
 namespace controllers;
 
 use framework\Controller;
-use views\HelloWorldView;
+use views\HelloWorld as HelloWorldVIew;
 
 class HelloWorld extends Controller
 {  
