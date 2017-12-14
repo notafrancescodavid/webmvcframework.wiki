@@ -226,7 +226,7 @@ We have created a method in the view that uses the block _PeopleListNames_ and p
 * Then, for each element of the arrayOfPeople, we: 
      1. Set the person name in the placeholder with the setVar method
      2. Call the parseCurrentBlock() to continue the processing of the next elements of arrayOfPeople
-* Finally, by calling _setBlock_ we close the previously open block and output the result
+* Finally, by calling _setBlock_, we close the previously open block and output the result
 
 Now the only thing we need to do is to change the HelloWorld controller in order to execute the example.
 
