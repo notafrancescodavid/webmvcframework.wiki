@@ -47,7 +47,7 @@ First of all you have to understand the concept of controller. A controller has 
 
 ![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/structure%20WebMVC1.PNG)
 
-Then write a class called HelloWorld and extend it with the framework\Controller class.  
+Then write a class called HelloWorld that extends the framework\Controller class.  
 
 ```php
 <?php
