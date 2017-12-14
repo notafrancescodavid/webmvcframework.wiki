@@ -1,14 +1,15 @@
 # Understand and use the View
 A view has the responsibility to organize and show data in graphical structures. This responsibility is managed by the _View_ class of the framework that provides a set of common methods for data presentation.  
 To create a custom View you have to:
-* Create a new php file containing the custom View class inside the _views_ directory 
+* Create a new PHP file containing the custom View class inside the _views_ directory 
 * The created custom View must extend the _framework\View_ base class.
-* Create an HTML static design into a file and save it the directory _templates_. The file must have a .tpl extension in order to be accepted by WebMVC. Note that the template file must contain only HTML, JavaScript or CSS code.  
-* In order to transform a static design of a template with any dynamic content, WebMVC let you use a custom View class to manage the template, as shown in the code below.
+* Create an HTML static design into a file and save it the directory _templates_. The file must have a .tpl extension in order to be accepted by WebMVC. Note that the template file must be written only by using client-side technologies like HTML, JavaScript or CSS code. This is a constraint specially designed in WebMVC to avoid mixing between server-side and client-side technologies within a single source code file
+* In order to render out the static HTML design of a Template, WebMVC let you design a custom View class, that extends _framework\View_,  and that will be responsible for managing the template file and producing the output inside the browser.  
+See the code organization of the Controller, View and Template showed in the figure below.
 
 ![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/structure%20WebMVC2.PNG)
 
-We shall use the same class name, that is HelloWorld, for both the controller and the view. The same convention will be applied to the model class in the following section. The unique identification of a name is possible using the concept of namespace as shown in the next example; this convention allows avoiding the proliferation of names in complex projects. The example shows how to create a view called HelloWorld and how to integrate it with the controller; the view Helloworld uses the HTML file hello_world.
+We shall use the same class name, that is HelloWorld, for both the controller and the view. The same convention will be applied to the model class in the following section. The unique identification of a name is possible using the concept of the namespace as shown in the next example; this convention allows avoiding the proliferation of names in complex projects. The example shows how to create a view called HelloWorld and how to integrate it with the controller; the view Helloworld uses the HTML file hello_world.tpl.
 
 ```php
 <?php
@@ -41,7 +42,7 @@ class HelloWorld extends View
 
 ```
 As you can see from the code above we have extended the class framework\View and we have called a constructor having a parameter representing the name of the file to be manipulated by the view.
-To integrate the HelloWorld view with the controller we need to change the [controller code](https://github.com/notafrancescodavid/webmvcframework/wiki/Quick-start) shown in the previous page:
+To integrate the HelloWorld view with the controller we need to change the [controller code](https://github.com/notafrancescodavid/webmvcframework/wiki/Quick-start) shown on the previous page:
 
 ```php
 <?php
@@ -62,9 +63,9 @@ class HelloWorld extends Controller
     }
 }
 ```
-In the HelloWorld controller we have declared the use of views\HelloWorld also giving it the alias HelloWorldView. Then, we instantiate the HelloWorldView class within the constructor. The variable $this->view is inherited from the framework\Controller class.
+In the HelloWorld controller, we have declared the use of views\HelloWorld also giving it the alias HelloWorldView. Then, we instantiate the HelloWorldView class within the constructor. The variable $this->view is inherited from the framework\Controller class.
 
-The following code shows the simple content of the hello_world.html.tpl file managed by the view _HelloWorld_:
+Finally, the following code shows the simple content of the hello_world.html.tpl file managed by the view _HelloWorld_:
 
 ```html
 <html>
@@ -77,15 +78,16 @@ The following code shows the simple content of the hello_world.html.tpl file man
 </html>
 ```
 
-Now, what do we expect from the execution of this code and how we execute it?
-* We expect to output the HTML file to the browser and therefore to see what's inside the hello_world.html.tpl file.
-* We execute it by running the controller 
+Now, how we can simultaneously execute these source code files and what do we expect from the execution of them?
+* We can simultaneously execute them just by instantiating the controller, so type into your browser
 ```
 localhost/hello_world
 ```
+* We expect to output the static HTML content, placed inside the _hello_world.html.tpl_ file, to the browser
+
 
 # WebMVC View frequently used functionalities
-The previous example shows in the browser the static data appearing in the hello_world.html.tpl file. Consider now the common situation where you have to manage data dynamically in your application and how to show it in the view. In the next paragraphs, we propose a solution to this problem.
+The previous example shows in the browser the static data designed into the _hello_world.html.tpl_ file. Right now, consider the common situation where you have to manage data dynamically in your application and the need to show it in the view. In the next paragraphs, we propose the WebMVC solution to this problem.
 
 ## The setVar method and the concept of placeholders
 Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder, located somewhere in the template, that we want to substitute with a string representing a name. We can change the code of the HelloWorld view and use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
