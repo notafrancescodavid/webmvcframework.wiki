@@ -4,7 +4,7 @@ WebMVC is a powerful PHP framework for web application developers and designers.
 * Organize an application in subsystems using the Model View Controller (MVC) architecture to cope with the complexity of big projects;
 * Improve the collaboration process among people having different skills (e.g. GUI, PHP and Database designers and developers );
 * Use standard web technologies without introducing new ad hoc syntax.
-* Provide generalized solutions to recurring problems present during the development of web applications.
+* Provide generalized software components to implements some recurring problems in web development.
 
 Follow this wiki to learn and to start using the functionalities that the framework offers to you!
 
