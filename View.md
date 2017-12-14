@@ -64,7 +64,7 @@ class HelloWorld extends Controller
 ```
 In the HelloWorld controller we have declared the use of views\HelloWorld also giving it the alias HelloWorldView. Then, we instantiate the HelloWorldView class within the constructor. The variable $this->view is inherited from the framework\Controller class.
 
-The following code shows the simple content of the hello_world.html.tpl file:
+The following code shows the simple content of the hello_world.html.tpl file managed by teh view _HelloWorld_:
 
 ```html
 <html>
