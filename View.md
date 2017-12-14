@@ -189,8 +189,8 @@ Consider the hello_world.html.tpl file again and change just few lines to have a
     </body>
 </html>
 ```
-Remember we want to create a html file with more list-item tags were each list-item contains a string Hello followed by a name of a person.
-In the example above two HTML comments has been added in the HTML file, and they together wrap the recurrent aspect of the html file. This comments represent the BEGIN and the END of a block which name is "PeopleListNames". This means that WebMVC will be able to recognize the block. Now we can create a code in the HelloWorld view and HelloWorld controller in order to show an array of people in the unordered list.
+Remember we want to create a HTML file with more list-item tags were each list-item contains a string Hello followed by a name of a person.
+In the example above two HTML comments has been added in the HTML file, and they together wrap the recurrent aspect of the HTML file. Also, note that comment does not invalidate standard HTML syntax. These comments represent the BEGIN and the END of a block which name is "PeopleListNames". This means that WebMVC will be able to recognize the block. Now we can create a code in the HelloWorld view and HelloWorld controller in order to show an array of people in the unordered list.
 
 ```php
 <?php
@@ -212,21 +212,21 @@ class HelloWorld extends View
 
     public function setPeopleBlock($arrayOfPeople){
         $this->openBlock("PeopleListNames");
-        $length = count($arrayOfPeople);
-        for($i = 0; $i < $length; $i++){
-           $this->setVar("PersonName",$arrayOfPeople[$i]);
+        foreach($arrayOfPeople as $people){
+           $this->setVar("PersonName",$people);
            $this->parseCurrentBlock();
         }
         $this->setBlock();
-    }
+    } 
     
 }
 ```
-We have created a method in the view that uses the block and repeats it for all the people in the array received as a parameter, specifically we have:
-* Considered the block with the openBlock method inherited from framework\View
-* Set the person name in the placeholder with the setVar method
-* For each repetition of the block we have parsed it
-* Finally we have "closed" the block and therefore told to WebMVC to do not consider it anymore with the setBlock method
+We have created a method in the view that uses the block _PeopleListNames_ and processes it with all the values contained into _arrayOfPeople_ received as a parameter; specifically, we:
+* Consider the block _PeopleListNames_ with the openBlock method inherited from framework\View. This means that each action of the setVar method is restricted to the HTML contained inside the block. 
+* Then, for each element of the arrayOfPeople, we: 
+     1. Set the person name in the placeholder with the setVar method
+     2. Call the parseCurrentBlock() to continue the processing of the next elements of arrayOfPeople
+* Finally, by calling _setBlock_ we close the previously open block and output the result
 
 Now the only thing we need to do is to change the HelloWorld controller in order to execute the example.
 
