@@ -30,7 +30,7 @@ class HelloWorld extends View
            $tplName = "/hello_world";
         }
         // call the constructor of the View class of the framework passing 
-        // the template name. The class View will load the corresponding file
+        // the template name. The View will load the corresponding file
         parent::__construct($tplName);
     }
     
@@ -54,13 +54,12 @@ class HelloWorld extends Controller
         // set the view variable to an instance of the HelloWorldView class
         $this->view = new HelloWorldView();
         
-        // maintain the created instance of HelloWorldView in a local variable
-        // of Controller and invokes its autorun method 
+        // invokes the autorun method of the class Controller
         parent::__construct($this->view);
     }
 }
 ```
-In the controller we have added the use views\HelloWorld instruction also renaming the class as HelloWorldView. Then, we instantiate the HelloWorldView class within the constructor. The variable $this->view is inherited from the framework\Controller class.
+In the HelloWorld controller we have declared the use of views\HelloWorld also renaming this class as HelloWorldView. Then, we instantiate the HelloWorldView class within the constructor. The variable $this->view is inherited from the framework\Controller class.
 
 The following code shows the simple content of the hello_world.html.tpl file:
 
