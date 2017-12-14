@@ -3,7 +3,7 @@ A view has the responsibility to organize and show data in graphical structures.
 * Create a php file containing the custom view class in the views directory and extend the class with the framework\View class.
 * Create an HTML file in the directory _templates_ and associate it to the View; the file must end with .tpl extension in order to be accepted by WebMVC.
 
-![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/helloWorldView.PNG)
+![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/helloWorldViewDirecotry.PNG)
 
 We shall use the same class name, that is HelloWorld, for both the controller and the view. The same convention will be applied to the model class in the following section. The unique identification of a name is possible using the concept of namespace as shown in the next example; this convention allows avoiding the proliferation of names in complex projects. The example shows how to create a view called HelloWorld and how to integrate it with the controller; the view Helloworld uses the HTML file hello_world.
 
