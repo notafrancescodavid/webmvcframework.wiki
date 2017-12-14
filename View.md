@@ -64,7 +64,7 @@ class HelloWorld extends Controller
 ```
 In the HelloWorld controller we have declared the use of views\HelloWorld also giving it the alias HelloWorldView. Then, we instantiate the HelloWorldView class within the constructor. The variable $this->view is inherited from the framework\Controller class.
 
-The following code shows the simple content of the hello_world.html.tpl file managed by teh view _HelloWorld_:
+The following code shows the simple content of the hello_world.html.tpl file managed by the view _HelloWorld_:
 
 ```html
 <html>
@@ -77,15 +77,15 @@ The following code shows the simple content of the hello_world.html.tpl file man
 </html>
 ```
 
-So what do we expect from the execution of this code and how we execute it?
+Now, what do we expect from the execution of this code and how we execute it?
 * We expect to output the HTML file to the browser and therefore to see what's inside the hello_world.html.tpl file.
 * We execute it by running the controller 
 ```
 localhost/hello_world
 ```
 
-# WebMVC View Most used facilities
-The previous example shows in the browser the static data appearing in the hello_world.html.tpl file. Consider now the common situation where you have to manage data dynamically in your application and how to show it in the view. In the next paragraphs we propose a solution to this problem.
+# WebMVC View frequently used functionalities
+The previous example shows in the browser the static data appearing in the hello_world.html.tpl file. Consider now the common situation where you have to manage data dynamically in your application and how to show it in the view. In the next paragraphs, we propose a solution to this problem.
 
 ## The setVar method and the concept of placeholders
 Suppose we have the same hello_world.html.tpl file, but instead of showing a static string or static content, we want to show 'Hello {PersonName}' were person name can assume different values. {PersonName} is a placeholder, located somewhere in the template, that we want to substitute with a string representing a name. We can change the code of the HelloWorld view and use the setVar method inherited from the framework\View class to replace {PersonName} with the name of a person.
