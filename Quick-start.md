@@ -119,7 +119,7 @@ class HelloWorld extends Controller
 }
 ```
 
-We have a new method called _concatenateStrings_ that is public and accepts two parameters. Let's call it from the URL with two custom parameters:
+We have a new method called _concatenateStrings_ that is public and accepts two parameters. Let's call it from the URL by passing it two parameters:
 
 ```
 localhost/hello_world/concatenate_strings/hello/world1
@@ -131,10 +131,9 @@ The URL parts have this meaning:
 * hello -> the value of $param1
 * world1 -> the value of $param2
 
-There are no constraints in the type of the parameters; however, it is important that the order of parameters that appear in the URL match the order of the parameters in the defined method.
+There are no constraints in the type of the parameters; however, it is important that the order and the number of parameters that appear in the URL match the parameters in the defined method.
 The output of the call of the _concatenateString_ method, in this case, is: "hello world1"
 
 Feel free to write your own methods to implement the application logic, and pay attention that the methods must be declared as **public**.
-Furthermore bear in mind that the URL translation mechanism is possible thanks to the .htaccess file, do not delete it!
 
-What about the Model and View? let's first focus our attention on the View and the way we can link it to the controller. [Learn how to use the View](https://github.com/notafrancescodavid/webmvcframework/wiki/View).
+What about the Model and View? Let's first focus our attention on the View and the way we can link it to the controller. [Learn how to use the View](https://github.com/notafrancescodavid/webmvcframework/wiki/View).
