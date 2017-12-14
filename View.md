@@ -51,9 +51,11 @@ use views\HelloWorld as HelloWorldView;
 class HelloWorld extends Controller
 {  
     public function __construct() {
-        // set the view variable to an instance of the HelloWorldView 
-        // (that is the views\HelloWorld) class
+        // set the view variable to an instance of the HelloWorldView class
         $this->view = new HelloWorldView();
+        
+        // maintain the created instance of HelloWorldView in a local variable
+        // of Controller and invokes its autorun method 
         parent::__construct($this->view);
     }
 }
