@@ -1,9 +1,9 @@
 # Preconditions
 In order to develop using WebMVC framework you need:
-* Operating System: Linux or Windows
-* Server: Apache web server
-* Database: MySql (from 4.1 to the latest version)
-* Programming language: PHP (from 5.3 to the latest version)
+* Operating System: Linux, Mac or Windows
+* Server: Apache web server with mod_rewrite enabled
+* Database: MySql (from 5.0 to the latest version)
+* Programming language: PHP (from 5.3 to the latest version) wirh DOM, mysqli
 
 # Installation
 To install the framework:
