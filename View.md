@@ -263,3 +263,5 @@ Output of the example:
 * Hello Jack
 * Hello Natalie
 * Hello Giulia
+
+In the previous examples we have seen how to instantiate a controller a view and how to link them. In a MVC architecture the third most important element is the model. Go to the [next page]() to see what is a model and how to use it properly in the context of the WebMVC framework.
