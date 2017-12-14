@@ -5,7 +5,7 @@ A view has the responsibility to organize and show data in graphical structures.
 
 ![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/helloWorldView.PNG)
 
-We shall use the same class name, that is HelloWorld, for both the controller and the view. The same convention will be applied to the model class in the following section. The unique identification of a name is possible using the concept of namespace as shown in the next example, and this convention allows avoiding the proliferation of names in complex projects. The example shows how to create a view called HelloWorld and how to integrate it with the controller; the view Helloworld uses the HTML file hello_world.
+We shall use the same class name, that is HelloWorld, for both the controller and the view. The same convention will be applied to the model class in the following section. The unique identification of a name is possible using the concept of namespace as shown in the next example; this convention allows avoiding the proliferation of names in complex projects. The example shows how to create a view called HelloWorld and how to integrate it with the controller; the view Helloworld uses the HTML file hello_world.
 
 ```php
 <?php
@@ -37,7 +37,7 @@ class HelloWorld extends View
 
 ```
 As you can see from the code above we have extended the class framework\View and we have called a constructor having a parameter representing the name of the file to be manipulated by the view.
-To integrate the HelloWorld view with the controller we need to change the controller code shown on the [previous page](https://github.com/notafrancescodavid/webmvcframework/wiki/Quick-start):
+To integrate the HelloWorld view with the controller we need to change the [controller code](https://github.com/notafrancescodavid/webmvcframework/wiki/Quick-start) shown in the previous page:
 
 ```php
 <?php
@@ -53,8 +53,7 @@ class HelloWorld extends Controller
         // set the view variable to an instance of the HelloWorldView 
         // (that is the views\HelloWorld) class
         $this->view = new HelloWorldView();
-        $this->model = null;
-        parent::__construct($this->view,$this->model);
+        parent::__construct($this->view);
     }
 }
 ```
@@ -137,8 +136,7 @@ class HelloWorld extends Controller
     public function __construct() {
         // set the view variable to an instance of the HelloWorldView class
         $this->view = new HelloWorldView();
-        $this->model = null;
-        parent::__construct($this->view,$this->model);
+        parent::__construct($this->view);
     }
 
     public function sayHello($name) {
@@ -233,15 +231,14 @@ Now the only thing we need to do is to change the HelloWorld controller in order
 namespace controllers;
 
 use framework\Controller;
-use views\HelloWorld as HelloWorldVIew;
+use views\HelloWorld as HelloWorldView;
 
 class HelloWorld extends Controller
 {  
     public function __construct() {
         // set the view variable to an instance of the HelloWorldView class
         $this->view = new HelloWorldView();
-        $this->model = null;
-        parent::__construct($this->view,$this->model);
+        parent::__construct($this->view);
     }
 
     public function showPeople(){
