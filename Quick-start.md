@@ -46,7 +46,7 @@ As you can see from the code to create a controller we need to:
 
 In this class we have created a protected method called _autorun_. This method is invoked when a controller is called.
 At this point the only thing we have to understand is how can we call a controller and execute the code inside the autorun method to see in the browser the 'Hello World!' string.
-In order to do so go into the url bar of a browser and write: 
+In order to do so go into the URL bar of a browser and write: 
 ```
 <your_server_location_or_domain>/hello_world
 ```
@@ -56,7 +56,7 @@ localhost/hello_world
 ```
 Can you see the Hello World string on your browser? if yes then you have called your first controller. Congratulations!
 
-But how exactly it is translated the url into a controller call?
+But how exactly it is translated the URL into a controller call?
 The URL you wrote calls the _autorun_ method of a custom controller class in the controllers directory following two steps. First, WebMVC automatically changes the syntax from lower case and underscores to camel case:
 
 hello_world -> HelloWorld
