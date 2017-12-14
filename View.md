@@ -30,7 +30,7 @@ class HelloWorld extends View
            $tplName = "/hello_world";
         }
         // call the constructor of the View class of the framework passing 
-        // the template name. The View will load the corresponding file
+        // the template name. The View will load the file corresponding to $tplName
         parent::__construct($tplName);
     }
     
