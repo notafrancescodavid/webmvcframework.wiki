@@ -75,11 +75,11 @@ As you can see from the code to create a controller we need to:
 * Extend it with by writing the subclass _HelloWorld_ 
 
 In  _HelloWorld_ we have created a protected method called _autorun_. This method is invoked when the controller is instantiated.  
-At this point the only thing we have to understand is how to instantiate a controller for automatically executing the code inside the autorun method.  To do this simply type into the URL bar of a browser something like: 
+At this point the only thing we have to understand is how to instantiate a controller for automatically executing the code inside the autorun method.  To do this, simply type into the URL bar of a browser something like: 
 ```
 <your_server_location_or_domain>/hello_world
 ```
-For example, if the server is running on localhost just write
+For example, if the server is running on localhost just type:
 ```
 localhost/hello_world
 ```
