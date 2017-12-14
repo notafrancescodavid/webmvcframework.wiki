@@ -72,7 +72,7 @@ class HelloWorld extends Controller
 
 As you can see from the code to create a controller we need to:
 * Use the class _framework\Controller_
-* Extend the _HelloWorld_ controller with the class _framework\Controller_
+* Extend it with by writing the subclass _HelloWorld_ controller 
 
 In this class we have created a protected method called _autorun_. This method is invoked when a controller is called.
 At this point the only thing we have to understand is how can we call a controller and execute the code inside the autorun method to see in the browser the 'Hello World!' string.
