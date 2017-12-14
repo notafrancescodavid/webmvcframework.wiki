@@ -61,7 +61,7 @@ The URL you wrote calls the _autorun_ method of a custom controller class in the
 
 hello_world -> HelloWorld
 
-Then, after this transformation, the HelloWorld autorun method is called.
+Then, after this transformation, the autorun method of the HelloWorld controller is called.
 
 # Calling a method with the URL
 In the previous example, the _HelloWorld_ controller is called and the _autorun_ method is executed by default.
