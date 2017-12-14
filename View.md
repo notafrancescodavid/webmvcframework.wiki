@@ -4,7 +4,7 @@ To create a custom View you have to:
 * Create a new php file containing the custom View class inside the _views_ directory 
 * The created custom View must extend the _framework\View_ base class.
 * Create an HTML static design into a file and save it the directory _templates_. The file must have a .tpl extension in order to be accepted by WebMVC. Note that the template file must contain only HTML, JavaScript or CSS code.  
-* In order to transform a static design of a template with any dynamic content, WemMVC let you use a custom View class to manage the template, as shown in the code below.
+* In order to transform a static design of a template with any dynamic content, WebMVC let you use a custom View class to manage the template, as shown in the code below.
 
 ![](https://github.com/notafrancescodavid/webmvcframework/blob/master/docs/structure%20WebMVC2.PNG)
 
