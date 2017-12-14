@@ -84,8 +84,8 @@ class HelloWorld extends Controller
     /**
     * custom method to be called from the url
     */
-    public function concatenateStrings($hello,$worldOne){
-       echo $hello . " " . $worldOne;
+    public function concatenateStrings($param1,$param2){
+       echo $param1 . " " . $param2;
     }
 }
 ```
@@ -99,8 +99,8 @@ localhost/hello_world/concatenate_strings/hello/world1
 The URL parts have this meaning:
 * hello_world -> HelloWorld controller
 * concatenate_string -> concatenateString method
-* hello -> first parameter
-* world1 -> second parameter
+* hello -> the value of $param1
+* world1 -> the value of $param2
 
 There are no constraints in the type of the parameters; however, it is important that the order of parameters that appear in the URL match the order of the parameters in the defined method.
 The output of the call of the _concatenateString_ method, in this case, is: "hello world1"
