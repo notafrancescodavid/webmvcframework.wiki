@@ -68,12 +68,58 @@ Before we do so it must be taken into account that:
 * The _getResultSet_ method returns the result set of the query executed previously by the _setResultSet_ method
 * You must configure the file config\application.config.php. Specifically, you must modify the constants DBHOST, DBUSER, DBPASSWORD, DBNAME and DBPORT (you can find an example of configuration [here](https://github.com/notafrancescodavid/webmvcframework/blob/master/config/application.config.php))
 
-In this example we are going to modify the _models\HelloWorld_ class by taking a result set of people from a database. We are going to assume that you have a table called "people" with only one attribute called "name".
+In this example we are going to modify the _models\HelloWorld_ class by taking a result set of people from a database. We are going to assume that you have a table called "people" with only one attribute called "name" (which type is VARCHAR) and that the rows of the table will have these values: "Mark","Jack","Natalie" and "Giulia".
  ________
-|** people **| <- table name
+| people | <- table name
  --------
 | name   | <- attribute of the table people
  --------
-```php
 
+For simplicity, we are going to change only the methods of the classes previously shown
+
+```php
+//getPeople method of views\HelloWorld class
+public function getPeople()
+{
+    $this->sql = "SELECT * FROM people";
+    $this->updateResultSet();
+}
 ```
+
+now we can change the controller's method showPeople.
+
+```php
+//showPeople method of controllers\HelloWorld class
+public function showPeople(){
+   $peopleResultSet = $this->model->getPeople();
+   $this->view->setPeopleBlock($peopleResultSet);
+}
+```
+
+and finally, we can change the view.
+
+```php
+//setPeopleBlock method of views\HelloWorld class
+public function setPeopleBlock($peopleResultSet){
+    $this->openBlock("PeopleListNames");
+
+    while ($person = $peopleResultSet->fetch_object()) {
+       $this->setVar("PersonName",$person->name);
+       $this->parseCurrentBlock();
+    }
+    $this->setBlock();
+} 
+```
+
+Now we can summarise what we have done in the HelloWorld example in the previous pages:
+* We have created the controllers\HelloWorld class and we have seen how to call it from the URL and how to call a method from the URL
+* We have then created the views\HelloWorld class and we have linked it to the hello_world.html.tpl file. Moreover, we have set some dynamic variables (represented by people names) and we have introduced you to the concept of a block.
+* Finally we have created the models\HelloWorld class and we have taken the result set of people from a database.
+
+Pay attention to the flow of operations over time
+1. The URL calls a controller autorun method or custom method (either with or without parameters)
+2. The controller runs a method and retrieves data from the model
+3. The data retrieved from the model now is under the controller and is sent to the view
+4. The view shows the data.
+
+In the next page we are going to talk about how to organize your project in subsystems. [See how to organize subsystems in your project.]()
